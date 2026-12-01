@@ -68,7 +68,8 @@ fi
 locksum=$(openssl dgst -sha256 ../composer.lock | awk '{print $NF}')
 if [ ! -f ../vendor/autoload.php ] || [ ! -f .runtime/vendor-lock ] || [ "$(cat .runtime/vendor-lock)" != "$locksum" ]; then
     if [ "$SKILLPORT_MODE" = production ] && [ "${1:-}" != --upgrade ]; then
-        running=$(dc ps --status running --services web cron)
+        running=$(dc ps --status running --services)
+        running=$(printf '%s\n' "$running" | awk '$0 == "web" || $0 == "cron"')
         [ -z "$running" ] || fail '稼働中の Composer 依存関係が変わりました。バックアップして ./start.sh --upgrade を実行してください。'
     fi
     dc --profile setup run --rm --no-deps -T --user "$(id -u):$(id -g)" deps

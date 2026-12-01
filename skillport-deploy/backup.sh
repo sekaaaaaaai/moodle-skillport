@@ -13,7 +13,8 @@ mkdir .runtime/start.lock 2>/dev/null || { echo '他の起動・バックアッ�
 trap 'rmdir .runtime/start.lock' EXIT
 mkdir "$destination"
 dc() { docker compose -f compose.yaml "$@"; }
-running=$(dc ps --status running --services web cron)
+running=$(dc ps --status running --services)
+running=$(printf '%s\n' "$running" | awk '$0 == "web" || $0 == "cron"')
 restore_services() {
     if [ "${1:-}" != --leave-stopped ]; then
         for service in $running; do dc start "$service" || return 1; done

@@ -18,7 +18,8 @@ mkdir -p .runtime
 mkdir .runtime/start.lock 2>/dev/null || fail '他の起動・バックアップ・復元処理が進行中です。'
 trap 'rmdir .runtime/start.lock' EXIT
 trap 'exit 1' HUP INT TERM
-running=$(dc ps --status running --services web cron)
+running=$(dc ps --status running --services)
+running=$(printf '%s\n' "$running" | awk '$0 == "web" || $0 == "cron"')
 [ -z "$running" ] || fail '新しい復元先を使用してください。Web または cron が動作中です。'
 dc up -d --wait db
 tables=$(dc exec -T db psql -X -A -t -v ON_ERROR_STOP=1 -U moodle -d moodle -c "SELECT count(*) FROM pg_tables WHERE schemaname='public'")
