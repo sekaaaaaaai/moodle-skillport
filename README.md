@@ -1,3 +1,9 @@
+# SkillPort 学習ポータル
+
+Moodle 5.3 LTS をベースにした日本語の製造技術研修システムです。Docker Compose で起動し、6コースの教材・確認テスト・修了証・学習レポートを利用できます。
+
+[使い方と機能](SKILLPORT.md) · [Docker Compose の起動・本番配備](skillport-deploy/README.md)
+
 # Moodle
 
 <p align="center"><a href="https://moodle.org" target="_blank" title="Moodle Website">

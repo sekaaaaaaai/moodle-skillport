@@ -1,0 +1,57 @@
+name: skillport-moodle
+x-app: &app
+  image: ${SKILLPORT_PHP_IMAGE:-moodlehq/moodle-php-apache:8.4}
+  environment:
+    SKILLPORT_DBPASS: ${SKILLPORT_DBPASS:?start.sh から初期設定してください}
+    SKILLPORT_MODE: ${SKILLPORT_MODE:-local}
+    SKILLPORT_PUBLIC_URL: ${SKILLPORT_PUBLIC_URL:-}
+    SKILLPORT_ADMIN_EMAIL: ${SKILLPORT_ADMIN_EMAIL:-admin@example.invalid}
+    SKILLPORT_PORT: ${SKILLPORT_PORT:-8087}
+  working_dir: /var/www/html
+  volumes:
+    - ..:/var/www/html:ro
+    - moodledata:/var/www/moodledata
+    - ./php.ini:/usr/local/etc/php/conf.d/zz-skillport.ini:ro
+  tmpfs:
+    - /var/www/html/skillport-deploy/.runtime
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  db:
+    image: ${SKILLPORT_DB_IMAGE:-postgres:17-alpine}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: moodle
+      POSTGRES_USER: moodle
+      POSTGRES_PASSWORD: ${SKILLPORT_DBPASS:?start.sh から初期設定してください}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "moodle", "-d", "moodle"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  web:
+    <<: *app
+    restart: unless-stopped
+    ports:
+      - "${SKILLPORT_BIND:-127.0.0.1}:${SKILLPORT_PORT:-8087}:80"
+  cron:
+    <<: *app
+    stop_grace_period: 3m
+    restart: unless-stopped
+    user: www-data
+    entrypoint: ["/bin/sh", "/var/www/html/skillport-deploy/cron.sh"]
+  deps:
+    profiles: ["setup"]
+    image: ${SKILLPORT_PHP_IMAGE:-moodlehq/moodle-php-apache:8.4}
+    working_dir: /var/www/html
+    entrypoint: ["/bin/sh", "/var/www/html/skillport-deploy/composer-install.sh"]
+    volumes:
+      - ..:/var/www/html
+
+volumes:
+  postgres:
+  moodledata:

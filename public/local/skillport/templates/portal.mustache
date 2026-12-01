@@ -1,0 +1,41 @@
+<div class="sp-portal">
+    <header class="sp-mast"><a class="sp-brand" href="{{searchurl}}"><span class="sp-symbol" aria-hidden="true"><i></i><i></i><i></i></span>SkillPort</a><span class="sp-divider"></span><span>製造技術アカデミー</span>
+        {{#admin}}<a class="sp-manage" href="{{reporturl}}"><i class="fa fa-chart-bar" aria-hidden="true"></i> 管理レポート</a>{{/admin}}</header>
+    <nav class="sp-nav" aria-label="学習ポータル">{{#menu}}<a href="{{url}}" {{#active}}aria-current="page"{{/active}}>{{label}}</a>{{/menu}}</nav>
+    <div class="sp-title"><h1>{{viewtitle}}</h1><span><i class="fa fa-calendar" aria-hidden="true"></i> {{date}}</span></div>
+    {{#home}}
+    <div class="sp-lead-grid">
+        {{#hero}}<article class="sp-hero">
+            <img src="{{heroimage}}" alt="" fetchpriority="high">
+            <div class="sp-hero-content"><span class="sp-pick"><span aria-hidden="true">✦</span>{{#resume}}学習の続き{{/resume}}{{^resume}}おすすめのコース{{/resume}}</span>
+            <h2>{{title}}</h2><p>{{summary}}</p>
+            <a class="sp-hero-btn" href="{{herourl}}"><span aria-hidden="true">▶</span> {{#resume}}学習を再開{{/resume}}{{^resume}}コースを見る{{/resume}}</a></div>
+        </article>{{/hero}}
+        <aside class="sp-summary" aria-label="学習サマリー"><h2>学習サマリー</h2>
+            <a href="{{mineurl}}"><span class="sp-stat-icon"><i class="fa fa-book-open" aria-hidden="true"></i></span><span>受講中</span><strong>{{ongoingcount}}</strong><small>件</small></a>
+            <a href="{{recordsurl}}"><span class="sp-stat-icon moss"><i class="fa fa-award" aria-hidden="true"></i></span><span>修了</span><strong>{{completecount}}</strong><small>件</small></a>
+            <a href="{{savedurl}}"><span class="sp-stat-icon amber"><i class="fa fa-bookmark" aria-hidden="true"></i></span><span>保存済み</span><strong>{{savedcount}}</strong><small>件</small></a>
+        </aside>
+    </div>
+    <div class="sp-section-title"><h2>コースを探す</h2><a href="{{catalogurl}}">すべて見る <span>({{catalogcount}})</span></a></div>
+    {{/home}}
+    {{#catalog}}<form class="sp-filters" method="get" action="{{searchurl}}">
+        <input type="hidden" name="view" value="catalog"><label><span>キーワード</span><input type="search" name="q" value="{{q}}" placeholder="コース名・学習内容で検索"></label>
+        <label><span>カテゴリ</span><select name="category"><option value="">すべてのカテゴリ</option>{{#categories}}<option {{#selected}}selected{{/selected}}>{{label}}</option>{{/categories}}</select></label>
+        <button class="sp-action" type="submit">検索</button>{{#hasfilter}}<a href="{{catalogurl}}">条件をクリア</a>{{/hasfilter}}</form>
+        <p class="sp-count">{{total}} 件のコース</p>{{/catalog}}
+    {{#isempty}}<div class="sp-empty"><i class="fa fa-book-open" aria-hidden="true"></i><p>{{empty}}</p>{{^catalog}}<a class="sp-action" href="{{catalogurl}}">コースを探す</a>{{/catalog}}</div>{{/isempty}}
+    <div class="sp-cards">{{#cards}}
+        <article class="sp-card">
+            <div class="sp-cover"><a href="{{url}}" aria-label="{{title}}"><img loading="lazy" src="{{image}}" alt=""></a>
+            <form method="post" action="{{bookmarkurl}}"><input type="hidden" name="courseid" value="{{id}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="value" value="{{bookmarkvalue}}"><input type="hidden" name="returnview" value="{{returnview}}"><input type="hidden" name="q" value="{{q}}"><input type="hidden" name="category" value="{{filtercategory}}">
+            <button type="submit" class="sp-bookmark" title="{{bookmarklabel}}" aria-label="{{title}}：{{bookmarklabel}}" aria-pressed="{{bookmarkpressed}}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.5 4h11v16l-5.5-3.7L6.5 20z"/></svg></button></form></div>
+            <div class="sp-card-body"><span class="sp-cat">{{category}}</span><h3><a href="{{url}}">{{title}}</a></h3><p>{{summary}}</p>
+            <div class="sp-card-meta">{{#minutes}}<span><i class="fa fa-clock" aria-hidden="true"></i> 約{{minutes}}分</span>{{/minutes}}{{#enrolled}}<span class="sp-status">{{#completed}}修了{{/completed}}{{^completed}}受講中{{/completed}}</span>{{/enrolled}}</div>
+            {{#hasprogress}}<div class="sp-progress"><progress max="100" value="{{progress}}" aria-label="学習進捗"></progress><span>{{progress}}%</span></div>{{/hasprogress}}
+            {{#completed}}<a class="sp-certlink" href="{{certificateurl}}">修了証を表示</a>{{/completed}}</div>
+        </article>
+    {{/cards}}</div>
+    {{{paging}}}
+    {{#canmanage}}<footer class="sp-manage-footer"><i class="fa fa-sliders" aria-hidden="true"></i><a href="{{manageurl}}">コース・教材を管理</a></footer>{{/canmanage}}
+</div>
