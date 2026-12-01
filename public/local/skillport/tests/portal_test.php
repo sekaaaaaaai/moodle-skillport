@@ -9,8 +9,8 @@ use local_skillport\local\portal;
  * Course discovery, learner-specific favourites and next-activity selection.
  *
  * @package local_skillport
- * @covers \local_skillport\local\portal
  */
+#[\PHPUnit\Framework\Attributes\CoversClass(portal::class)]
 final class portal_test extends \advanced_testcase {
     public function test_visible_catalogue_and_private_favourites(): void {
         $this->resetAfterTest(true);

@@ -10,8 +10,8 @@ use mod_quiz\quiz_settings;
  * Native Moodle course progression, quiz pass threshold, and retry coverage.
  *
  * @package local_skillport
- * @coversNothing
  */
+#[\PHPUnit\Framework\Attributes\CoversNothing]
 final class seed_test extends \advanced_testcase {
     public function test_progression_and_retry_on_seeded_course(): void {
         global $CFG, $DB;
