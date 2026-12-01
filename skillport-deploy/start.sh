@@ -54,26 +54,10 @@ appcli() { dc run --rm --no-deps -T --user www-data --entrypoint php web "$@"; }
 sql() { dc exec -T db psql -X -A -t -v ON_ERROR_STOP=1 -U moodle -d moodle -c "$1"; }
 dc config --quiet
 
-if [ -e ../config.php ] && ! cmp -s config-loader.php ../config.php; then
-    previous=$(openssl dgst -sha256 ../config.php | awk '{print $NF}')
-    [ "$previous" = 2d44e9f3ebb7700ea329a799b78e7eae7841cb9782c972808cab6080e3c6310f ] || fail '既存の config.php は独自設定のため保持しました。別の配備ディレクトリを使用してください。'
-    install -m 0644 config-loader.php ../config.php
-elif [ ! -e ../config.php ]; then
-    install -m 0644 config-loader.php ../config.php
-fi
-
+# Build before touching a running service. Apache and cron share this immutable application image.
+dc build web
 if [ "${1:-}" = --upgrade ]; then
     dc stop web cron
-fi
-locksum=$(openssl dgst -sha256 ../composer.lock | awk '{print $NF}')
-if [ ! -f ../vendor/autoload.php ] || [ ! -f .runtime/vendor-lock ] || [ "$(cat .runtime/vendor-lock)" != "$locksum" ]; then
-    if [ "$SKILLPORT_MODE" = production ] && [ "${1:-}" != --upgrade ]; then
-        running=$(dc ps --status running --services)
-        running=$(printf '%s\n' "$running" | awk '$0 == "web" || $0 == "cron"')
-        [ -z "$running" ] || fail '稼働中の Composer 依存関係が変わりました。バックアップして ./start.sh --upgrade を実行してください。'
-    fi
-    dc --profile setup run --rm --no-deps -T --user "$(id -u):$(id -g)" deps
-    printf '%s\n' "$locksum" > .runtime/vendor-lock
 fi
 dc up -d --wait db
 schema=$(sql "SELECT CASE

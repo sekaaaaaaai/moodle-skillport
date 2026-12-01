@@ -21,6 +21,7 @@ trap 'exit 1' HUP INT TERM
 running=$(dc ps --status running --services)
 running=$(printf '%s\n' "$running" | awk '$0 == "web" || $0 == "cron"')
 [ -z "$running" ] || fail '新しい復元先を使用してください。Web または cron が動作中です。'
+dc build web
 dc up -d --wait db
 tables=$(dc exec -T db psql -X -A -t -v ON_ERROR_STOP=1 -U moodle -d moodle -c "SELECT count(*) FROM pg_tables WHERE schemaname='public'")
 [ "$tables" = 0 ] || fail '復元先の DB にテーブルがあるため停止しました。'

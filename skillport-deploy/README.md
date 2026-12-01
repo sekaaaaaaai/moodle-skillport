@@ -2,6 +2,8 @@
 
 単一ホスト上で Apache/PHP、PostgreSQL 17、Moodle cron を Docker Compose で動かします。初回は Docker Engine、Compose v2.13 以降、Git、OpenSSL、POSIX シェル、および Docker Hub・Composer・Moodle 日本語言語パック配布先への HTTPS 接続が必要です。以下のコマンドはチェックアウトのルートから始めます。
 
+Moodle 本体、専用プラグイン、固定した Composer 依存はアプリイメージに組み込みます。Web と cron が同じイメージを使用し、実行中のコードはホストの共有フォルダーに依存しません。PostgreSQL と Moodle のアップロードデータは別々の名前付きボリュームに保存します。初回起動はイメージのビルドと DB の初期化に数分かかります。
+
 ## ローカルで試す
 
 ```sh
@@ -49,7 +51,7 @@
 | `COMPOSE_PROJECT_NAME` | 環境ごとに固有の Compose 名を使用。本番例は `skillport-production`。この名前に対応するボリュームに接続します。 |
 | `SKILLPORT_PHP_IMAGE` / `SKILLPORT_DB_IMAGE` | 既定は `moodlehq/moodle-php-apache:8.4` と `postgres:17-alpine`。検証済みのイメージを再現するには、タグを含むイメージ名の末尾に `@sha256:…` を付けた参照を指定。 |
 
-Apache は Moodle の `public/` を配信します。DB ポートはホストに公開しません。プロキシからはクライアントの `Host` を保った HTTP 要求を転送してください。Moodle は固定の `wwwroot` と `sslproxy=true` を使用します。PHP イメージの上流用途は Moodle 開発環境です。この構成では Xdebug を無効化し、エラーをログに出力し、ソースを読み取り専用でマウントします。[PHP イメージの仕様](https://github.com/moodlehq/moodle-php-apache)・[Moodle の設定例](https://github.com/moodle/moodle/blob/main/config-dist.php)・[Caddy の転送ヘッダー](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy#headers)
+Apache は Moodle の `public/` を配信します。DB ポートはホストに公開しません。プロキシからはクライアントの `Host` を保った HTTP 要求を転送してください。Moodle は固定の `wwwroot` と `sslproxy=true` を使用します。PHP イメージの上流用途は Moodle 開発環境です。この構成では Xdebug を無効化し、エラーをログに出力し、アプリイメージ内のソースを稼働中の Web と cron で共有します。[PHP イメージの仕様](https://github.com/moodlehq/moodle-php-apache)・[Moodle の設定例](https://github.com/moodle/moodle/blob/main/config-dist.php)・[Caddy の転送ヘッダー](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy#headers)
 
 ## 停止、再開、動作確認
 
@@ -90,8 +92,8 @@ DB にテーブルがあり Moodle の初期設定が未完了と表示された
 
 1. 更新対象のコミットとイメージをテスト環境で確認し、運用担当者と停止時間を決めます。コードの変更は事前にコミットします。
 2. 本番で `./backup.sh "/srv/skillport-backups/更新前の固有名" --leave-stopped` を実行します。完了すると Web と cron は停止したままです。
-3. 親ディレクトリのチェックアウトを検証済みコミットに切り替えます。同じ `.env` とボリュームを保持します。必要に応じて検証済みのイメージ参照を `.env` に反映し、`docker compose --profile setup pull` を実行します。
-4. `./start.sh --upgrade` で Composer 依存を確認し、Moodle の DB 更新、キャッシュ削除、Web と cron の起動を行います。公開 URL のログイン・講座・成績と cron を確認します。
+3. 親ディレクトリのチェックアウトを検証済みコミットに切り替えます。同じ `.env` とボリュームを保持します。必要に応じて検証済みのイメージ参照を `.env` に反映し、`docker compose pull db` を実行します。
+4. `./start.sh --upgrade` で固定バージョンの Composer 依存を含むアプリイメージをビルドし、Moodle の DB 更新、キャッシュ削除、Web と cron の起動を行います。公開 URL のログイン・講座・成績と cron を確認します。
 
 失敗した場合は停止状態で原因を確認します。元に戻す場合は、更新前のコミット・イメージ、DB ダンプ、`moodledata` を組み合わせて下記の手順で復元します。PostgreSQL のメジャーバージョンを変更する場合は新しいボリュームへの論理移行を別途計画してください。
 

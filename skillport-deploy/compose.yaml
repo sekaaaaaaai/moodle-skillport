@@ -1,6 +1,6 @@
 name: skillport-moodle
 x-app: &app
-  image: ${SKILLPORT_PHP_IMAGE:-moodlehq/moodle-php-apache:8.4}
+  image: "${COMPOSE_PROJECT_NAME:-skillport-moodle}-app:5.3"
   environment:
     SKILLPORT_DBPASS: ${SKILLPORT_DBPASS:?start.sh から初期設定してください}
     SKILLPORT_MODE: ${SKILLPORT_MODE:-local}
@@ -9,11 +9,7 @@ x-app: &app
     SKILLPORT_PORT: ${SKILLPORT_PORT:-8087}
   working_dir: /var/www/html
   volumes:
-    - ..:/var/www/html:ro
     - moodledata:/var/www/moodledata
-    - ./php.ini:/usr/local/etc/php/conf.d/zz-skillport.ini:ro
-  tmpfs:
-    - /var/www/html/skillport-deploy/.runtime
   depends_on:
     db:
       condition: service_healthy
@@ -35,6 +31,11 @@ services:
       retries: 40
   web:
     <<: *app
+    build:
+      context: ..
+      dockerfile: skillport-deploy/Dockerfile
+      args:
+        PHP_IMAGE: ${SKILLPORT_PHP_IMAGE:-moodlehq/moodle-php-apache:8.4}
     restart: unless-stopped
     ports:
       - "${SKILLPORT_BIND:-127.0.0.1}:${SKILLPORT_PORT:-8087}:80"
@@ -45,13 +46,6 @@ services:
     restart: unless-stopped
     user: www-data
     entrypoint: ["/bin/sh", "/var/www/html/skillport-deploy/cron.sh"]
-  deps:
-    profiles: ["setup"]
-    image: ${SKILLPORT_PHP_IMAGE:-moodlehq/moodle-php-apache:8.4}
-    working_dir: /var/www/html
-    entrypoint: ["/bin/sh", "/var/www/html/skillport-deploy/composer-install.sh"]
-    volumes:
-      - ..:/var/www/html
 
 volumes:
   postgres:

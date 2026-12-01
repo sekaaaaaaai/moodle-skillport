@@ -1,8 +1,9 @@
 #!/bin/sh
 set -eu
-cache=/var/www/html/skillport-deploy/.runtime/composer
+cache=/tmp/skillport-composer
 mkdir -p "$cache"
 export COMPOSER_HOME="$cache"
+export COMPOSER_ALLOW_SUPERUSER=1
 if [ ! -f "$cache/composer.phar" ]; then
     installer=$(mktemp)
     trap 'rm -f "$installer"' EXIT
