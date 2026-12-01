@@ -107,7 +107,7 @@ function skillport_question(stdClass $quiz, stdClass $category, array $item): vo
         $form->feedback[] = skillport_editor('');
     }
     $saved = question_bank::get_qtype('multichoice')->save_question((object) ['qtype' => 'multichoice'], $form);
-    if (empty($saved->id) || !empty($saved->errors) || !quiz_add_quiz_question($saved->id, $quiz)) {
+    if (empty($saved->id) || !empty($saved->errors) || quiz_add_quiz_question($saved->id, $quiz) === false) {
         throw new RuntimeException('設問を登録できません: ' . $item['prompt']);
     }
 }

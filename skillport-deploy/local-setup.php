@@ -14,6 +14,7 @@ if (($argv[1] ?? '') === '--prepare') {
 function prepare_local_defaults(): void {
     global $CFG;
     if (!file_exists($CFG->dataroot . '/lang/ja/langconfig.php')) {
+        make_upload_directory('lang');
         $installer = new lang_installer('ja');
         $installer->run();
         if (!file_exists($CFG->dataroot . '/lang/ja/langconfig.php')) {

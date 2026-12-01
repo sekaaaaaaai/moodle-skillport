@@ -100,15 +100,18 @@ final class portal {
             }
             // Core formatters return escaped display text. Templates escape the plain strings again.
             $title = self::plain(format_string($record->fullname, true, ['context' => $context]));
-            $summary = self::plain(format_text($record->summary ?? '', $record->summaryformat ?? FORMAT_HTML, [
+            $summaryhtml = format_text($record->summary ?? '', $record->summaryformat ?? FORMAT_HTML, [
                 'context' => $context,
                 'para' => false,
-            ]));
+            ]);
+            $summary = self::plain($summaryhtml);
+            $paragraph = preg_split('~</(?:p|div|li)>|<br\s*/?>~i', $summaryhtml, 2)[0];
             $courses[] = [
                 'id' => (int)$id,
                 'title' => $title,
                 'category' => $category ? self::plain($category->get_formatted_name()) : '',
                 'summary' => $summary,
+                'teaser' => self::plain($paragraph) ?: $summary,
                 'minutes' => $metadata[1] ?? null,
                 'image' => (string)$image,
                 'progress' => $percentage === null ? null : (int)floor($percentage),
