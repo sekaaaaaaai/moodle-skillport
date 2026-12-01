@@ -299,7 +299,7 @@ if ($userform->is_cancelled()) {
         profile_load_custom_fields($USER);
     }
 
-    if (is_siteadmin() and empty($SITE->shortname)) {
+    if (is_siteadmin() && trim($SITE->fullname ?? '') === '') {
         // Fresh cli install - we need to finish site settings.
         redirect(new moodle_url('/admin/index.php'));
     }

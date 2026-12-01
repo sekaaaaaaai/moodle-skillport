@@ -33,7 +33,7 @@ $leftinstructions = !empty($CFG->auth_instructions)
     : null;
 
 $templatecontext = [
-    'sitename' => format_string($SITE->shortname, true, ['context' => context_course::instance(SITEID), "escape" => false]),
+    'sitename' => format_string(get_site_display_name(), true, ['context' => context_course::instance(SITEID), "escape" => false]),
     'output' => $OUTPUT,
     'bodyattributes' => $bodyattributes,
     'leftinstructions' => $leftinstructions,

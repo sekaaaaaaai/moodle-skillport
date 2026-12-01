@@ -65,7 +65,7 @@ class manager {
      * @return int
      */
     public static function send_message_to_conversation(message $eventdata, \stdClass $savemessage): int {
-        global $DB, $CFG, $SITE;
+        global $DB, $CFG;
 
         if (empty($eventdata->convid)) {
             throw new \moodle_exception("Message is not being sent to a conversation. Please check event data.");
@@ -179,7 +179,7 @@ class manager {
             }
 
             $s = new \stdClass();
-            $s->sitename = format_string($SITE->shortname, true, array('context' => \context_course::instance(SITEID)));
+            $s->sitename = format_string(get_site_display_name(), true, array('context' => \context_course::instance(SITEID)));
             $s->url = $CFG->wwwroot.'/message/index.php?id='.$eventdata->userfrom->id;
             $emailtagline = get_string_manager()->get_string('emailtagline', 'message', $s, $recipient->lang);
 

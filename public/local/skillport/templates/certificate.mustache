@@ -1,7 +1,7 @@
 <div class="sp-certificate">
     <div class="sp-certificate-actions"><a href="{{recordsurl}}">学習記録に戻る</a><button class="btn btn-primary" type="button" data-sp-print>印刷・PDF保存</button></div>
-    <article class="sp-diploma"><div class="sp-seal" aria-hidden="true">✦</div><div class="sp-diploma-brand">{{portalname}}</div>
+    <article class="sp-diploma"><div class="sp-seal" aria-hidden="true">✦</div>{{#hasportalname}}<div class="sp-diploma-brand">{{portalname}}</div>{{/hasportalname}}
         <h1>修了証</h1><p class="sp-recipient">{{name}} 様</p><p>以下のコースを修了したことを証します。</p><h2>{{course}}</h2>
-        <p>修了日　{{date}}</p><hr><p>{{portalname}} {{academyname}}</p>
+        <p>修了日　{{date}}</p><hr><p>{{#hasportalname}}{{portalname}} {{/hasportalname}}{{academyname}}</p>
     </article>
 </div>

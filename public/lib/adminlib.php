@@ -710,7 +710,7 @@ function admin_externalpage_setup($section, $extrabutton = '', ?array $extraurlp
         $PAGE->set_pagetype('admin-' . $PAGE->pagetype);
     }
 
-    if (empty($SITE->fullname) || empty($SITE->shortname)) {
+    if (trim($SITE->fullname ?? '') === '') {
         // During initial install.
         $strinstallation = get_string('installation', 'install');
         $strsettings = get_string('settings');

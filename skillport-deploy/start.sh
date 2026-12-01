@@ -89,7 +89,7 @@ elif [ "$schema" = moodle ]; then
     configured=$(sql "SELECT
         EXISTS (SELECT 1 FROM mdl_config WHERE name = 'version' AND value NOT IN ('', '0'))
         AND EXISTS (SELECT 1 FROM mdl_config WHERE name = 'rolesactive' AND value = '1')
-        AND EXISTS (SELECT 1 FROM mdl_course WHERE format = 'site' AND shortname <> '' AND fullname <> '')")
+        AND EXISTS (SELECT 1 FROM mdl_course WHERE format = 'site' AND fullname <> '')")
     [ "$configured" = t ] || incomplete
     if [ "$SKILLPORT_MODE" = production ]; then
         demo=$(sql "SELECT EXISTS (SELECT 1 FROM mdl_user WHERE username='skillport.learner' AND deleted=0 AND suspended=0)")

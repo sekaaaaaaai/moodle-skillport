@@ -10,9 +10,13 @@ final class branding {
     public static function names(): array {
         $site = get_site();
         $options = ['context' => \context_course::instance(SITEID)];
+        $portalname = portal::plain(format_string($site->shortname, true, $options));
+        $academyname = portal::plain(format_string($site->fullname, true, $options));
         return [
-            'portalname' => portal::plain(format_string($site->shortname, true, $options)),
-            'academyname' => portal::plain(format_string($site->fullname, true, $options)),
+            'portalname' => $portalname,
+            'academyname' => $academyname,
+            'hasportalname' => $portalname !== '',
+            'displayname' => $portalname !== '' ? $portalname : $academyname,
         ];
     }
 }

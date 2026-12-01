@@ -69,7 +69,7 @@ Options:
 --dbsocket=PATH       Use database socket, 1 means default. Available for some databases only.
 --prefix=STRING       Table prefix for above database tables. Default is mdl_
 --fullname=STRING     The fullname of the site
---shortname=STRING    The shortname of the site
+--shortname=STRING    The optional shortname of the site
 --summary=STRING      The summary to be displayed on the front page
 --adminuser=USERNAME  Username for the moodle admin account. Default is admin
 --adminpass=PASSWORD  Password for the moodle admin account,
@@ -682,14 +682,7 @@ if (!$skipdatabase) {
             $prompt = get_string('clitypevalue', 'admin');
         }
 
-        do {
-            $options['shortname'] = cli_input($prompt, $options['shortname']);
-        } while (empty($options['shortname']));
-    } else {
-        if (empty($options['shortname'])) {
-            $a = (object)['option' => 'shortname', 'value' => $options['shortname']];
-            cli_error(get_string('cliincorrectvalueerror', 'admin', $a));
-        }
+        $options['shortname'] = cli_input($prompt, $options['shortname']);
     }
 
     // Ask for admin user name.

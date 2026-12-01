@@ -18,7 +18,7 @@ if (!$certificate) {
     redirect(new moodle_url('/local/skillport/index.php', ['view' => 'records']), '修了判定が確定したコースで修了証を表示できます。', null, \core\output\notification::NOTIFY_INFO);
 }
 $branding = \local_skillport\local\branding::names();
-$PAGE->set_title('修了証 | ' . $branding['portalname'], false);
+$PAGE->set_title('修了証 | ' . $branding['displayname'], false);
 $PAGE->set_heading('修了証');
 $PAGE->requires->js(new moodle_url('/local/skillport/print.js'));
 echo $OUTPUT->header();

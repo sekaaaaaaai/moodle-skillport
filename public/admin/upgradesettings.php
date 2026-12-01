@@ -53,7 +53,7 @@ if (!empty($adminroot->errors)) {
 // to modify them
 echo $OUTPUT->header();
 
-if (!empty($SITE->fullname) and !empty($SITE->shortname)) {
+if (trim($SITE->fullname ?? '') !== '') {
     echo $OUTPUT->box(get_string('upgradesettingsintro','admin'), 'generalbox');
 }
 

@@ -18,7 +18,7 @@ namespace core_admin\setting\setting;
 
 /**
  * Special text for frontpage - stores data in course table.
- * Empty string means not set here. Manual setting is required.
+ * The full site name is required; an empty site short name is a saved preference.
  *
  * @package    core_admin
  * @copyright  2024 onwards Moodle Pty Ltd {@link https://moodle.com}
@@ -40,6 +40,10 @@ class sitesettext extends \core_admin\setting\setting\configtext {
      */
     public function get_setting() {
         $site = course_get_format(get_site())->get_course();
+        // During the first web install, offer both name fields together.
+        if ($this->name === 'shortname' && trim($site->fullname ?? '') !== '') {
+            return (string)$site->shortname;
+        }
         return $site->{$this->name} != '' ? $site->{$this->name} : null;
     }
 
@@ -51,6 +55,9 @@ class sitesettext extends \core_admin\setting\setting\configtext {
      */
     public function validate($data) {
         global $DB, $SITE;
+        if ($this->name === 'shortname' && $data === '') {
+            return true;
+        }
         $cleaned = clean_param($data, PARAM_TEXT);
         if ($cleaned === '') {
             return get_string('required');

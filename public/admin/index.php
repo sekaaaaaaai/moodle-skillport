@@ -856,7 +856,7 @@ if (!has_capability('moodle/site:config', $context)) {
 
 // Check that site is properly customized.
 $site = get_site();
-if (empty($site->shortname)) {
+if (trim($site->fullname ?? '') === '') {
     // Probably new installation - lets return to frontpage after this step
     // remove settings that we want uninitialised.
     unset_config('registerauth');

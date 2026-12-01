@@ -1446,13 +1446,8 @@ class moodle_page {
             if (!empty($CFG->sitenameintitle)) {
                 $sitenamedisplay = $CFG->sitenameintitle;
             }
-            $site = get_site();
-            if (empty(trim($site->{$sitenamedisplay} ?? ''))) {
-                // If for some reason the site name is not yet set, fall back to 'Moodle'.
-                $title .= self::TITLE_SEPARATOR . 'Moodle';
-            } else {
-                $title .= self::TITLE_SEPARATOR . format_string($site->{$sitenamedisplay});
-            }
+            $sitename = $sitenamedisplay === 'shortname' ? get_site_display_name() : (get_site()->{$sitenamedisplay} ?? '');
+            $title .= self::TITLE_SEPARATOR . (trim($sitename) !== '' ? format_string($sitename) : 'Moodle');
         }
 
         $this->_title = $title;

@@ -5680,7 +5680,7 @@ function email_to_user($user, $from, $subject, $messagetext, $messagehtml = '', 
         $fromdetails = new stdClass();
         $fromdetails->name = fullname($from);
         $fromdetails->url = preg_replace('#^https?://#', '', $CFG->wwwroot);
-        $fromdetails->siteshortname = format_string($SITE->shortname);
+        $fromdetails->siteshortname = format_string(get_site_display_name());
         $fromstring = $fromdetails->name;
         if ($CFG->emailfromvia == EMAIL_VIA_ALWAYS) {
             $fromstring = get_string('emailvia', 'core', $fromdetails);
@@ -5694,7 +5694,7 @@ function email_to_user($user, $from, $subject, $messagetext, $messagehtml = '', 
         $fromdetails = new stdClass();
         $fromdetails->name = fullname($from);
         $fromdetails->url = preg_replace('#^https?://#', '', $CFG->wwwroot);
-        $fromdetails->siteshortname = format_string($SITE->shortname);
+        $fromdetails->siteshortname = format_string(get_site_display_name());
         $fromstring = $fromdetails->name;
         if ($CFG->emailfromvia != EMAIL_VIA_NEVER) {
             $fromstring = get_string('emailvia', 'core', $fromdetails);

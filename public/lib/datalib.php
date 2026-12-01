@@ -603,6 +603,17 @@ function get_site() {
 }
 
 /**
+ * Return the site name for compact display, using the full name when the optional short name is blank.
+ *
+ * @return string Unformatted text. Format for the output context before display.
+ */
+function get_site_display_name(): string {
+    $site = get_site();
+    $shortname = (string)($site->shortname ?? '');
+    return trim($shortname) !== '' ? $shortname : (string)($site->fullname ?? '');
+}
+
+/**
  * Gets a course object from database. If the course id corresponds to an
  * already-loaded $COURSE or $SITE object, then the loaded object will be used,
  * saving a database query.
