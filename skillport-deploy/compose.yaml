@@ -40,6 +40,7 @@ services:
       - "${SKILLPORT_BIND:-127.0.0.1}:${SKILLPORT_PORT:-8087}:80"
   cron:
     <<: *app
+    stop_signal: SIGTERM
     stop_grace_period: 3m
     restart: unless-stopped
     user: www-data
