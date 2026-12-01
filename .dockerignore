@@ -18,7 +18,7 @@
 !skillport-deploy/php.ini
 **/node_modules/
 **/.git/
-**/tests/
+# Moodle runtime plugins also load helpers from tests/ (for example analytics).
 **/.env
 **/.env.*
 **/.runtime/

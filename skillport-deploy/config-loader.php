@@ -1,3 +1,3 @@
 <?php
-// Managed entry point copied to the Moodle repository root by start.sh.
+// Managed entry point installed at the Moodle repository root by the image build.
 require __DIR__ . '/skillport-deploy/moodle-config.php';
