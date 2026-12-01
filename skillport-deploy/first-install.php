@@ -18,6 +18,6 @@ $_SERVER['argv'] = [
     $installer, '--agree-license', '--lang=en',
     '--adminuser=admin', '--adminpass=' . $password,
     '--adminemail=' . $email, '--supportemail=' . $email,
-    '--fullname=SkillPort 製造技術アカデミー', '--shortname=SkillPort',
+    '--fullname=製造技術アカデミー', '--shortname=SkillPort',
 ];
 require $installer;

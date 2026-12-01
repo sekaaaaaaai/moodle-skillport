@@ -45,6 +45,8 @@
 }
 
 .sp-mast {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
     gap: 14px;
     padding: 20px 0 12px;
     color: #53685e;
@@ -63,7 +65,13 @@
     text-decoration: none;
 }
 
+.sp-mast .sp-brand, .sp-academy {
+    max-width: 100%;
+    min-width: 0;
+}
+
 .sp-symbol {
+    flex: none;
     display: inline-flex;
     align-items: flex-end;
     justify-content: center;
@@ -611,8 +619,11 @@
     .sp-section-title {
         margin-top: 23px;
     }
-    .sp-mast .sp-divider,.sp-mast .sp-divider+span {
+    .sp-mast .sp-divider {
         display: none;
+    }
+    .sp-mast .sp-academy {
+        flex-basis: 100%;
     }
 }
 
@@ -629,6 +640,7 @@
 }
 
 .sp-diploma {
+    overflow-wrap: anywhere;
     text-align: center;
     color: #264936;
     border: 6px double #577b61;

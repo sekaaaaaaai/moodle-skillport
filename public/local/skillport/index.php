@@ -15,8 +15,9 @@ $category = trim(optional_param('category', '', PARAM_TEXT));
 $PAGE->set_context($systemcontext);
 $PAGE->set_url($url, ['view' => $view, 'q' => $query, 'category' => $category]);
 $PAGE->set_pagelayout('standard');
-$PAGE->set_title($labels[$view] . ' | SkillPort');
-$PAGE->set_heading('SkillPort');
+$branding = \local_skillport\local\branding::names();
+$PAGE->set_title($labels[$view] . ' | ' . $branding['portalname'], false);
+$PAGE->set_heading($branding['portalname']);
 $data = \local_skillport\local\portal::dashboard();
 $courses = $data['courses'];
 $ongoing = array_values(array_filter($courses, fn($c) => $c['enrolled'] && !$c['completed']));
@@ -79,7 +80,7 @@ foreach ($labels as $key => $label) {
     $menu[] = ['label' => $label, 'url' => $viewurl($key), 'active' => $view === $key];
 }
 $heroimage = $hero && $hero['featured'] ? (new moodle_url('/local/skillport/pix/hero.webp'))->out(false) : ($hero['image'] ?? '');
-$template = [
+$template = $branding + [
     'viewtitle' => $labels[$view], 'menu' => $menu, 'home' => $view === 'home', 'catalog' => $view === 'catalog',
     'hero' => $hero ? array_merge($makecard($hero), ['heroimage' => $heroimage, 'herourl' => $ongoing ? ($hero['resumeurl'] ?? $hero['url']) : $hero['url'], 'resume' => !empty($ongoing)]) : null,
     'searchurl' => $url->out(false), 'catalogurl' => $viewurl('catalog'), 'categories' => $categoriesmenu,
@@ -89,9 +90,12 @@ $template = [
     'mineurl' => $viewurl('mine'), 'recordsurl' => $viewurl('records'), 'savedurl' => $viewurl('saved'),
     'admin' => $data['admin'], 'reporturl' => (new moodle_url('/local/skillport/report.php'))->out(false),
     'canmanage' => has_capability('moodle/category:manage', $systemcontext) || has_capability('moodle/course:create', $systemcontext),
+    'canrename' => has_capability('moodle/course:update', context_course::instance(SITEID)),
+    'nameconfigurl' => (new moodle_url('/admin/settings.php', ['section' => 'frontpagesettings']))->out(false),
     'manageurl' => (new moodle_url('/course/management.php'))->out(false),
     'date' => userdate(time(), '%Y年%m月%d日'), 'catalogcount' => count($courses),
 ];
+$template['showmanagement'] = $template['canmanage'] || $template['canrename'];
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_skillport/portal', $template);
 echo $OUTPUT->footer();

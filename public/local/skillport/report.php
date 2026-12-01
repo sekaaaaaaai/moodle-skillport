@@ -51,7 +51,7 @@ $PAGE->set_context($course ? context_course::instance($courseid) : $system);
 $PAGE->set_pagelayout('report');
 $PAGE->set_title($title);
 $PAGE->set_heading($title);
-$PAGE->navbar->add('SkillPort', new moodle_url('/local/skillport/index.php'));
+$PAGE->navbar->add(\local_skillport\local\branding::names()['portalname'], new moodle_url('/local/skillport/index.php'));
 $PAGE->navbar->add($title);
 
 if ($download) {

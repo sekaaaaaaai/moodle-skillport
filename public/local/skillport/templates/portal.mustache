@@ -1,5 +1,5 @@
 <div class="sp-portal">
-    <header class="sp-mast"><a class="sp-brand" href="{{searchurl}}"><span class="sp-symbol" aria-hidden="true"><i></i><i></i><i></i></span>SkillPort</a><span class="sp-divider"></span><span>製造技術アカデミー</span>
+    <header class="sp-mast"><a class="sp-brand" href="{{searchurl}}"><span class="sp-symbol" aria-hidden="true"><i></i><i></i><i></i></span><span>{{portalname}}</span></a><span class="sp-divider" aria-hidden="true"></span><span class="sp-academy">{{academyname}}</span>
         {{#admin}}<a class="sp-manage" href="{{reporturl}}"><i class="fa fa-chart-bar" aria-hidden="true"></i> 管理レポート</a>{{/admin}}</header>
     <nav class="sp-nav" aria-label="学習ポータル">{{#menu}}<a href="{{url}}" {{#active}}aria-current="page"{{/active}}>{{label}}</a>{{/menu}}</nav>
     <div class="sp-title"><h1>{{viewtitle}}</h1><span><i class="fa fa-calendar" aria-hidden="true"></i> {{date}}</span></div>
@@ -37,5 +37,8 @@
         </article>
     {{/cards}}</div>
     {{{paging}}}
-    {{#canmanage}}<footer class="sp-manage-footer"><i class="fa fa-sliders" aria-hidden="true"></i><a href="{{manageurl}}">コース・教材を管理</a></footer>{{/canmanage}}
+    {{#showmanagement}}<footer class="sp-manage-footer">
+        {{#canmanage}}<a href="{{manageurl}}"><i class="fa fa-sliders" aria-hidden="true"></i> コース・教材を管理</a>{{/canmanage}}
+        {{#canrename}}<a href="{{nameconfigurl}}">ポータル・研修の表示名を変更</a>{{/canrename}}
+    </footer>{{/showmanagement}}
 </div>
